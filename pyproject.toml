@@ -4,15 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fedkd_add"
-version = "0.1.1"
+version = "0.1.2"
 description = "Federated knowledge distillation for cross-corpus audio deepfake detection"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
     { name = "Cătălin-Alexandru Rîpanu" },
-    { name = "Iulian-Marius Tăiatu" },
-    { name = "Andrei-Cătălin Poață" },
 ]
 dependencies = [
     "torch>=2.1",

@@ -77,7 +77,7 @@ Labels are 0 for bona-fide and 1 for spoof. Scores are P(spoof). EER is computed
 
 ## Citation
 
-Software authors are Cătălin-Alexandru Rîpanu, Iulian-Marius Tăiatu, and Andrei-Cătălin Poață. See `CITATION.cff` for software citation metadata.
+Cătălin-Alexandru Rîpanu is the software author. Iulian-Marius Tăiatu and Andrei-Cătălin Poață contributed research ideas, intuition, and figures. See `CITATION.cff` for software citation metadata and `NOTICE` for attribution details.
 
 This work builds on the master's dissertation of Iulian-Marius Tăiatu:
 
