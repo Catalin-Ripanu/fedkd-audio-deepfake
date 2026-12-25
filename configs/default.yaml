@@ -59,7 +59,7 @@ fed:
   teacher_model: resnet50
   teacher_epochs: 20
   teacher_cache: null           # dir (repo-relative) for phase-1 teacher ckpts; only
-                                # valid with a pinned partition_seed (see EXPERIMENT_PLAN)
+                                # valid with a pinned partition_seed
   dp_clip: 0.0                  # T13 DP-inspired: max L2 of client param delta (0 = off)
   dp_sigma: 0.0                 # noise-to-clip RATIO: noise vector L2 ~= dp_sigma*dp_clip
                                 # (per-element std = dp_sigma*dp_clip/sqrt(#params); 0 = off)

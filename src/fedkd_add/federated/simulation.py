@@ -12,8 +12,7 @@ Modes:
 - ``fl``     : plain federated training (CE loss on each client).
 - ``fl_kd``  : each client first trains (or receives) a frozen local teacher,
                then every round distills into the received global student
-               (dissertation's Federated KD), optionally with per-sample
-               confidence gating of the teacher (paper novelty).
+               (dissertation's Federated KD).
 
 Strategies: fedavg (sample-weighted), fedprox (client proximal term),
 fedavgm (server momentum).
@@ -43,16 +42,13 @@ class FedConfig:
     strategy: str = "fedavg"          # fedavg | fedprox | fedavgm
     fedprox_mu: float = 0.01
     server_momentum: float = 0.9      # for fedavgm
-    # DP-INSPIRED knobs (T13): 0 disables. dp_clip = max L2 norm of each
-    # client's parameter delta. dp_sigma = NOISE-TO-CLIP RATIO at the vector
-    # level: per-element std = dp_sigma * dp_clip / sqrt(#param elements), so
-    # the noise vector's L2 norm ~= dp_sigma * dp_clip (sigma=1 -> noise as
-    # large as a maximal clipped client update). The original semantics
-    # (per-ELEMENT std = sigma*clip) put ~sqrt(23.5M)x too much noise on
-    # ResNet-50 and destroyed training at sigma=0.01 (2026-07-12 post-mortem).
-    # Applied to PARAMETERS only — noising BatchNorm running stats corrupts
-    # them (same failure class as the FedAvgM bug). No epsilon is derived, so
-    # the paper must say "DP-inspired", never claim a formal guarantee.
+    # Utility-only clipping/noise controls; zero disables them. dp_clip is the
+    # maximum L2 norm of each client's parameter delta. dp_sigma is the
+    # noise-to-clip ratio at vector level: per-element std =
+    # dp_sigma * dp_clip / sqrt(#param elements), so the noise vector L2 norm
+    # is approximately dp_sigma * dp_clip. Applied to parameters only because
+    # noising BatchNorm running statistics can corrupt them. No epsilon/delta
+    # is computed and no formal privacy guarantee is provided.
     dp_clip: float = 0.0
     dp_sigma: float = 0.0
     mode: str = "fl"                  # fl | fl_kd
@@ -67,6 +63,12 @@ class FedConfig:
     seed: int = 0
     max_batches: int | None = None    # smoke tests
     log_fn: object = None
+
+    def __post_init__(self) -> None:
+        if self.mode not in {"fl", "fl_kd"}:
+            raise ValueError(f"Unknown mode {self.mode!r}; expected 'fl' or 'fl_kd'")
+        if self.strategy not in {"fedavg", "fedprox", "fedavgm"}:
+            raise ValueError(f"Unknown strategy {self.strategy!r}; expected 'fedavg', 'fedprox', or 'fedavgm'")
 
 
 @dataclass
@@ -109,9 +111,8 @@ def train_or_load_teachers(
 ) -> list[nn.Module]:
     """Phase-1 local teachers, with an optional filesystem cache.
 
-    EXPERIMENT_PLAN risk register: phase-1 teachers dominate the FedKD (P0.5)
-    cost, so runs that share an *identical* client partition (fed.partition_seed
-    pinned across seeds) may reuse them. The cache key is the caller's
+    Phase-1 teachers dominate the FedKD cost, so runs that share an *identical*
+    client partition (fed.partition_seed pinned across seeds) may reuse them. The cache key is the caller's
     responsibility: ``cache_dir`` must encode partition scheme + partition seed
     + teacher architecture/epochs, otherwise reuse is statistically invalid.
     """

@@ -1,9 +1,8 @@
 """Time-frequency feature extraction for audio deepfake detection.
 
 The dissertation used 40-coefficient MFCCs (16 kHz, hop 512) rendered as
-single-channel images. Two under-specified details in the dissertation are made
-explicit and configurable here, because both materially affect results and
-reviewers will ask about them:
+single-channel images. Two details are made explicit and configurable here
+because both materially affect results:
 
 1. Fixed input duration: waveforms are center-cropped / zero-padded to
    ``duration`` seconds *before* the transform, so every sample yields a

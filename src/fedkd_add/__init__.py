@@ -12,4 +12,4 @@ Code accompanying the audio deepfake detection study. The package is organized a
 - federated: pure-PyTorch federated simulator (FedAvg / FedProx / FL-KD).
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

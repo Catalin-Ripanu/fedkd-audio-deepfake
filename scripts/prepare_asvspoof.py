@@ -48,6 +48,8 @@ def main() -> None:
         for line in proto.read_text().strip().splitlines():
             parts = line.split()
             speaker, utt, _, system, key = parts[:5]
+            if key not in {"bonafide", "spoof"}:
+                raise ValueError(f"Unexpected key {key!r} in {proto}; expected 'bonafide' or 'spoof'")
             wav = root / audio_rel / f"{utt}.flac"
             if not wav.exists():
                 n_missing += 1

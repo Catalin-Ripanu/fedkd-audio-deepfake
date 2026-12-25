@@ -43,6 +43,20 @@ def test_paired_bootstrap_null_is_exact_zero():
     assert r["ci95"] == [0.0, 0.0]
 
 
+def test_bootstrap_zero_tail_is_reported_as_bound():
+    labels = np.array([0, 1])
+    result = paired_bootstrap(labels, 1 - labels, labels, n_boot=20, seed=0)
+    assert result["p_boot_is_bound"] is True
+    assert result["p_boot"] == pytest.approx(0.1)
+
+
+def test_bootstrap_single_replicate_p_value_is_capped():
+    labels = np.array([0, 1])
+    result = paired_bootstrap(labels, 1 - labels, labels, n_boot=1, seed=0)
+    assert result["p_boot"] == 1.0
+    assert result["p_boot_is_bound"] is True
+
+
 def test_cluster_draw_replicates_whole_speakers():
     groups = np.array(["a", "a", "b", "b", "b", "c"])
     clusters = _cluster_index_sets(groups)

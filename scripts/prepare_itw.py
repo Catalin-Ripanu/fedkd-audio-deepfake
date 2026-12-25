@@ -36,6 +36,9 @@ def main() -> None:
     rows = []
     n_missing = 0
     for _, r in meta.iterrows():
+        source_label = str(r["label"]).strip().lower()
+        if source_label not in {"bona-fide", "spoof"}:
+            raise ValueError(f"Unexpected label {source_label!r} in meta.csv; expected 'bona-fide' or 'spoof'")
         wav = root / str(r["file"])
         if not wav.exists():
             n_missing += 1
@@ -43,7 +46,7 @@ def main() -> None:
         rows.append(
             dict(
                 path=str(wav),
-                label=0 if str(r["label"]).strip().lower().startswith("bona") else 1,
+                label=0 if source_label == "bona-fide" else 1,
                 speaker=str(r["speaker"]),
                 attack="-",
                 split="eval",

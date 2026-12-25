@@ -1,9 +1,11 @@
 """Paired trial- or speaker-level bootstrap comparison between two methods.
 
-Both methods are evaluated on the IDENTICAL trial set, so every bootstrap
-replicate is shared by the two systems. For In-the-Wild, speaker-level
-resampling samples speakers with replacement and includes every utterance from
-each sampled speaker. This preserves within-speaker dependence.
+Both methods are expected to be evaluated on the same trials, so every bootstrap
+replicate is shared by the two systems. The loader verifies label order, but
+retained NPZ files contain no trial identifiers, so exact utterance identity
+cannot be independently established from these archives alone. For In-the-Wild,
+speaker-level resampling samples speakers with replacement and includes every
+utterance from each sampled speaker. This preserves within-speaker dependence.
 
     python scripts/compare_scores.py \
         --a results/centralized_mfcc/resnet18 --b results/flkd_r18/resnet18_fl_kd_by_attack \
@@ -118,7 +120,8 @@ def paired_bootstrap(
     """Paired bootstrap of delta = metric(A) - metric(B) on shared trials.
 
     Returns point delta, percentile CI95, and a two-sided bootstrap p-value
-    (2 * min(P(delta<=0), P(delta>=0)), floored at 1/n_boot).
+    (2 * min(P(delta<=0), P(delta>=0)), floored at 2/n_boot and reported as an
+    upper bound when one tail has zero replicates).
     """
     scores_a = _validate_vector("scores_a", scores_a)
     scores_b = _validate_vector("scores_b", scores_b)
@@ -169,12 +172,16 @@ def paired_bootstrap(
         )
     deltas = np.asarray(deltas)
     lo, hi = np.percentile(deltas, [2.5, 97.5])
-    p = min(1.0, 2 * min((deltas <= 0).mean(), (deltas >= 0).mean()))
-    p = max(p, 1.0 / n_boot)
+    n_le = int((deltas <= 0).sum())
+    n_ge = int((deltas >= 0).sum())
+    p = min(1.0, 2 * min(n_le / n_boot, n_ge / n_boot))
+    p = min(1.0, max(p, 2.0 / n_boot))
+    p_boot_is_bound = min(n_le, n_ge) == 0
     return {
         "delta": float(point),
         "ci95": [float(lo), float(hi)],
         "p_boot": float(p),
+        "p_boot_is_bound": p_boot_is_bound,
         "n_trials": int(n),
         "n_boot": int(n_boot),
         "n_rejected": int(rejected),
@@ -230,6 +237,7 @@ def main(argv=None) -> None:
 
     print(f"paired {args.bootstrap_unit} bootstrap ({args.metric}, {args.split}), delta = A - B, "
           f"A = {args.a}, B = {args.b}")
+    print("  note: label equality verifies class order only; retained NPZ files store no trial identifiers")
     if manifest is not None:
         print(
             f"  manifest: {args.manifest}  sha256={manifest['sha256']}  "
@@ -254,9 +262,10 @@ def main(argv=None) -> None:
         per_seed.append(r["delta"])
         excl = not (r["ci95"][0] <= 0 <= r["ci95"][1])
         ci_excludes_zero.append(excl)
+        p_relation = "<=" if r["p_boot_is_bound"] else "="
         print(f"  seed {s}: d = {100*r['delta']:+.2f} pp  "
               f"CI95 [{100*r['ci95'][0]:+.2f}, {100*r['ci95'][1]:+.2f}]  "
-              f"p_boot = {r['p_boot']:.3f}  valid={r['n_boot']}  "
+              f"p_boot {p_relation} {r['p_boot']:.3f}  valid={r['n_boot']}  "
               f"rejected={r['n_rejected']}{'  (CI excludes 0)' if excl else ''}")
     arr = 100 * np.asarray(per_seed)
     spread = arr.std(ddof=1) if len(arr) > 1 else 0.0
@@ -265,8 +274,9 @@ def main(argv=None) -> None:
           f" over {len(arr)} seeds) — {consistent}")
     print(
         f"  note: {args.bootstrap_unit}-level CIs cover eval-set sampling for fixed "
-        "score vectors only; seed spread is the training-variability axis — "
-        "neither is an algorithm-population significance test."
+        "score vectors only; seed spread is conditional on each family's partition "
+        "and teacher protocol, not end-to-end training variability — neither is an "
+        "algorithm-population significance test."
     )
     print(f"  LaTeX: ${arr.mean():+.2f}$\\,pp (seed std ${spread:.2f}$; "
             f"{args.bootstrap_unit}-level CI excludes 0 in "

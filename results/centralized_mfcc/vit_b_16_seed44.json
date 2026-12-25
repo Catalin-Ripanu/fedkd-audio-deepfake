@@ -152,7 +152,7 @@
         "A18": 0.21632071632071637,
         "A19": 0.2171347171347171
       },
-      "scores_file": "scores_in_domain.npz"
+      "scores_file": "vit_b_16_seed44_scores_in_domain.npz"
     },
     "out_domain": {
       "accuracy": 0.4439409673054533,
@@ -166,7 +166,7 @@
         0.4707121575204705,
         0.48215667367080955
       ],
-      "scores_file": "scores_out_domain.npz"
+      "scores_file": "vit_b_16_seed44_scores_out_domain.npz"
     }
   }
 }

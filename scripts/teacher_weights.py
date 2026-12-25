@@ -1,4 +1,4 @@
-"""Print fixed multi-teacher KD weights from centralized dev EERs (TASKS T4).
+"""Print fixed multi-teacher KD weights from centralized dev EERs.
 
 Reads results/<exp>/<model>_seed<seed>.json (best_val_eer) for each teacher and
 prints w_t = softmax(-EER_t / tau) as a dotlist-ready value, e.g.:
@@ -6,8 +6,8 @@ prints w_t = softmax(-EER_t / tau) as a dotlist-ready value, e.g.:
     $ python scripts/teacher_weights.py --seed 42
     [0.53114,0.30217,0.16669]
 
-Used by jobs/day3_multiteacher.sh to build the kd.teacher_weights override so
-the weights (and their provenance) end up recorded in each run's result JSON.
+Used by docs/REPRODUCING.md section 5 to build the kd.teacher_weights
+override so the weights and their provenance are recorded in each result JSON.
 """
 
 from __future__ import annotations

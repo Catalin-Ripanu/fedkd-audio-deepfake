@@ -1,16 +1,12 @@
 """Penultimate-feature t-SNE, ID vs OOD, one panel per method (GPU, minutes).
 
-Fixes dissertation flaw A13: points are colored by TRUE class (bona-fide vs
-spoof), never by K-Means cluster id; dataset is encoded by MARKER + FILL
-(LA eval = small filled circles, ITW = open triangles) so the figure remains
-readable in grayscale and under CVD. The informative pattern to look for:
-for the centralized baseline, ITW bona-fide lands inside the spoof region
-(the score-inversion mechanism, T14); FedKD separates it.
+Points are colored by true class (bona-fide vs spoof), never by K-Means cluster
+id. Dataset is encoded by marker and fill (LA eval = small filled circles,
+ITW = open triangles) so the figure remains readable in grayscale and under CVD.
 
-Honesty constraints baked in: shared fixed sampling seed, identical samples
-across panels (same manifests, same stratified draw), standardize -> PCA(50)
--> t-SNE(perplexity 30, init=pca), stated in the caption. t-SNE is
-illustrative; the quantitative claim lives in the tables.
+Shared fixed sampling seed, identical samples across panels, standardize ->
+PCA(50) -> t-SNE(perplexity 30, init=pca). These plots are illustrative;
+quantitative results are reported in the tables.
 
     python scripts/plot_tsne.py \
         "Centralized R18=centralized_mfcc/resnet18_seed42" \

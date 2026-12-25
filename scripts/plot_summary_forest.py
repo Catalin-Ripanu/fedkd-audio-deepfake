@@ -1,8 +1,8 @@
 """Forest plot: the whole study on one axis (candidate Fig. 1 / results summary).
 
 One row per method: seed dots + mean +- std whisker, OOD EER on In-the-Wild.
-Marker shape encodes privacy (filled circle = federated/private, open square
-= centralized training) so the paper's central trade-off is visible without
+Marker shape encodes whether audio stays on clients (filled circle = federated,
+open square = centralized training) so the trade-off is visible without
 reading the text; color encodes method family; the 50% chance line anchors
 "worse than random". Reuses aggregate_results.collect so the figure can never
 disagree with the tables (same selection rule via --select-round).
@@ -55,7 +55,7 @@ def row_label(exp: str, tag: str) -> str:
     if exp.startswith("flkd"):
         return f"FedKD{fe} ({part}) [{model}]"
     if exp.startswith("dp_"):
-        return f"DP {exp[3:].replace('_', ' ')} ({part}) [{model}]"
+        return f"Clip/noise {exp[3:].replace('_', ' ')} ({part}) [{model}]"
     if exp.startswith("fl_"):
         return f"FL{fe} ({part}) [{model}]"
     return f"{exp} [{model}]"
@@ -80,8 +80,8 @@ def main(argv=None) -> None:
         if len(vals) < args.min_seeds:
             continue
         fam = family_of(exp)
-        private = fam in ("fl", "fedkd", "dp")
-        rows.append((row_label(exp, tag), vals, fam, private))
+        federated = fam in ("fl", "fedkd", "dp")
+        rows.append((row_label(exp, tag), vals, fam, federated))
     if not rows:
         raise SystemExit("nothing to plot")
     rows.sort(key=lambda r: r[1].mean(), reverse=True)  # best (lowest) at bottom
@@ -92,13 +92,13 @@ def main(argv=None) -> None:
     ax.axvline(50, color=CHANCE, lw=0.8, ls="--", zorder=1)
     ax.text(50, len(rows) - 0.3, " chance", color=CHANCE, fontsize=6, va="bottom")
 
-    for i, (label, vals, fam, private) in enumerate(rows):
+    for i, (label, vals, fam, federated) in enumerate(rows):
         c = FAMILY_COLORS[fam]
         mean, std = vals.mean(), (vals.std(ddof=1) if len(vals) > 1 else 0.0)
         ax.plot([mean - std, mean + std], [i, i], color=c, lw=1.2, zorder=2)
         ax.plot(vals, np.full_like(vals, i), ls="none", marker="o", ms=2.2,
                 mfc="none", mec=c, mew=0.6, alpha=0.85, zorder=3)
-        if private:
+        if federated:
             ax.plot(mean, i, marker="o", ms=5, mfc=c, mec="white", mew=0.8, zorder=4)
         else:
             ax.plot(mean, i, marker="s", ms=4.6, mfc="white", mec=c, mew=1.2, zorder=4)
@@ -117,7 +117,7 @@ def main(argv=None) -> None:
     from matplotlib.lines import Line2D
     ax.legend(handles=[
         Line2D([], [], marker="o", ls="none", mfc=INK, mec="white", ms=5,
-               label="privacy-preserving (federated)"),
+               label="federated (audio kept on clients)"),
         Line2D([], [], marker="s", ls="none", mfc="white", mec=INK, ms=4.6,
                label="centralized training"),
         Line2D([], [], marker="o", ls="none", mfc="none", mec=MUTED, ms=2.2,

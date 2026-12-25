@@ -147,7 +147,7 @@
         "A18": 0.06213460231135282,
         "A19": 0.07559483344663494
       },
-      "scores_file": "scores_in_domain.npz"
+      "scores_file": "resnet18_seed42_scores_in_domain.npz"
     },
     "out_domain": {
       "accuracy": 0.37279335410176534,
@@ -161,7 +161,7 @@
         0.6163684010736606,
         0.6264427629698962
       ],
-      "scores_file": "scores_out_domain.npz"
+      "scores_file": "resnet18_seed42_scores_out_domain.npz"
     }
   }
 }

@@ -1,12 +1,11 @@
-"""Re-score saved checkpoints -> per-run tagged score files (TASKS T0.1/T14).
+"""Re-score saved checkpoints into per-run tagged score files.
 
-Day-1/2/3 context: until 2026-07-11 all runs in an exp dir overwrote one
-scores_<split>.npz, and federated runs never saved scores at all. This script
-walks results/<exp>/<tag>.pt + <tag>.json pairs, rebuilds the model from the
-run's own saved config, evaluates in-domain (LA eval) + out-of-domain (ITW),
-writes <tag>_scores_<split>.npz, and cross-checks the recomputed EER against
-the stored JSON (warns above 0.1 pp). Idempotent: existing score files are
-skipped, so it can resume after a walltime kill.
+Walks results/<exp>/<tag>.pt + <tag>.json pairs, rebuilds each model from its
+saved config, evaluates in-domain (LA eval) and out-of-domain (ITW), writes
+<tag>_scores_<split>.npz, and cross-checks the recomputed EER against the stored
+JSON (warns above 0.1 pp). A run is skipped only when both score files exist,
+so retained results can be regenerated after an interrupted run. Move retained
+results aside before retraining if new checkpoints should replace them.
 
     python scripts/rescore_checkpoints.py results/centralized_mfcc results/fl_r50
 """

@@ -107,8 +107,8 @@ def test_fl_kd_requires_teacher():
 def test_teacher_cache_saves_then_loads(tmp_path):
     """train_or_load_teachers: first call trains + writes one ckpt per client;
     second call must LOAD (proven by planting a known state dict in the cache
-    and checking it comes back verbatim). Supports P0.5 teacher reuse across
-    seeds with a pinned partition (EXPERIMENT_PLAN risk register)."""
+    and checking it comes back verbatim). Supports teacher reuse across seeds
+    with a pinned partition."""
     from fedkd_add.federated import train_or_load_teachers
 
     clients, _ = _setup(n=64)

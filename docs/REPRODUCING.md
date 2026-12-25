@@ -8,18 +8,26 @@ export PY=python3
 
 The release was validated with Python 3.12 and the package versions in `environment.yml`. GPU results can vary with hardware, CUDA, and library versions. Deterministic mode is not forced, and cuDNN benchmarking is enabled.
 
+Create and activate that environment before installation, or set `PY` to the interpreter of an existing compatible environment. Use the same interpreter for installation, testing, aggregation, and training.
+
+```bash
+conda env create -f environment.yml
+conda activate fedkd-add
+export PY=python3
+```
+
 ## 1. JSON-only table validation
 
 No audio, checkpoints, or GPU are needed for this step. NumPy is sufficient for aggregation, while the tests need the development dependencies.
 
 ```bash
-python3 -m pip install -e ".[dev]"
+"$PY" -m pip install -e ".[dev]"
 make test PY="$PY"
 make -s tables PY="$PY" > results/analysis/tables_final_round.txt
 make -s tables-dev PY="$PY" > results/analysis/tables_dev_round.txt
 ```
 
-Expected test result: 76 passed. The Makefile's explicit allowlist contains 21 canonical experiment directories, covering 32 configurations and 96 three-seed runs. It excludes one-seed probes and the removed obsolete DP run.
+Expected test result: 82 passed. The Makefile's explicit allowlist contains 21 canonical experiment directories, covering 32 configurations and 96 three-seed runs. It excludes one-seed probes and the removed obsolete DP run.
 
 `tables-dev` selects the minimum-development-EER round independently for each seed and federated JSON file. `tables` selects the final round. Centralized and KD JSON files already contain metrics from their development-selected checkpoints.
 
@@ -59,11 +67,19 @@ for K in mfcc lfcc logmel; do
 done
 ```
 
+The same six commands are available as `make features PY="$PY" FEATURES_ROOT=features_cache LA_MANIFEST=data/manifests/asvspoof_la.csv ITW_MANIFEST=data/manifests/in_the_wild.csv NUM_WORKERS=16`.
+
 The recorded feature caches are about 3.2 GB per front end. Audio, checkpoints, and additional score files need more storage. ImageNet weights must be downloadable or cached before the first model construction.
+
+Keep all precompute commands that share a feature directory sequential. Numeric tensor filenames and shared index updates are not safe for concurrent writers. If you run extraction in parallel, use separate feature directories.
+
+Feature caches are valid only for the exact extraction settings and source manifest used to build them. Do not reuse a cache after changing front end, duration, FFT, hop, standardization, or audio paths; rebuild it instead.
 
 Manifests contain absolute audio paths. If you move extracted audio, rebuild the manifests and feature caches. Do not point a run at a cache built for another front end.
 
 ## 3. Centralized baselines
+
+Before any training in Sections 3-9, work in a separate clone and move the entire `results/` directory to a backup outside that clone if you want to preserve the reference results. Recreate `results/` for new outputs. Training overwrites JSON files, and centralized/KD training also overwrites tagged NPZ files. Regenerate every seed of a configuration before aggregating it; partial retraining can mix old and new seed generations. After federated training, complete Section 12 before Section 11 so new federated checkpoints are rescored before any paired analysis. Otherwise, new centralized scores can be mixed with old federated scores.
 
 These 18 runs cover all centralized paper configurations. Each experiment needs its own three seeds.
 
@@ -240,7 +256,7 @@ for P in by_attack dirichlet; do
       exp_name=flkd_r18 fed.mode=fl_kd fed.strategy=fedavg \
       fed.partition="$P" fed.partition_seed=42 \
       fed.teacher_model=resnet50 fed.teacher_epochs=20 \
-      fed.teacher_cache="results/flkd_r18/teachers_${P}_pseed42" \
+      fed.teacher_cache="results/flkd_r18/teachers_${P}_pseed42_r50_e20_k4_a0.5" \
       model.name=resnet18 seed="$S" \
       data.features_dir=features_cache/mfcc data.feature.kind=mfcc \
       data.num_workers=8
@@ -252,14 +268,18 @@ for S in 42 43 44; do
     exp_name=flkd_r18_logmel fed.mode=fl_kd fed.strategy=fedavg \
     fed.partition=by_attack fed.partition_seed=42 \
     fed.teacher_model=resnet50 fed.teacher_epochs=20 \
-    fed.teacher_cache="results/flkd_r18_logmel/teachers_by_attack_pseed42" \
+    fed.teacher_cache="results/flkd_r18_logmel/teachers_by_attack_pseed42_r50_e20_k4_a0.5" \
     model.name=resnet18 seed="$S" \
     data.features_dir=features_cache/logmel data.feature.kind=logmel \
     data.num_workers=8
 done
 ```
 
-Avoid concurrent first runs that share one teacher cache. Teacher checkpoints are local-only and are not included in the release.
+Avoid concurrent first runs that share one teacher cache. Reuse requires the same teacher architecture and epochs, feature settings, client count, partition scheme and seed, Dirichlet alpha, and ordered client-to-manifest-row mapping. Delete the cache if any of these change. The cache paths above encode ResNet-50, 20 epochs, four clients, and alpha 0.5 to make accidental reuse less likely.
+
+For an exact seed-42 reproduction, start with an empty teacher cache. If a seed-42 attempt is interrupted, delete its partial cache and restart seed 42. Loading a populated cache skips teacher-training random draws and can change the student's initialization and data shuffling.
+
+Teacher checkpoints are local-only and are not included in the release.
 
 ## 9. Clipping-and-noise utility ablation
 
@@ -302,7 +322,7 @@ Use `make tables-dev` for development-selected metrics and `make tables` for fin
 | Table 5, deployment pipeline | `centralized_logmel`, `fl_r50_logmel`, `fl_r18_logmel`, `flkd_r18_logmel`, `flkd_r18` |
 | Table 6, clipping/noise | `fl_r50`, `dp_clip10_sigma0`, `dp_clip10_ns0.1`, `dp_clip10_ns0.5`, `dp_clip10_ns1.0` |
 | Table 7, prior-work context | Local rows come from Tables 2 and 5. Prior rows come from the cited publications, not tracked JSON. |
-| Table 8, speaker sensitivity | Six `compare_scores.py` calls below on retained final-round scores. |
+| Table 8, speaker sensitivity | Six `compare_scores.py` calls below on retained final-round federated scores and development-selected centralized/KD scores. |
 
 Communication metadata can be printed with:
 
@@ -316,9 +336,31 @@ The `state(M)` column is inferred from all shared model-state elements, includin
 
 ## 11. Speaker-cluster analysis
 
-Generate the complete In-the-Wild manifest before running these comparisons. It must contain `path,label,speaker,attack,split` columns in the original metadata order, with 31,779 rows and 54 speakers. The recorded manifest SHA-256 is `e1f222b9363192467ea6614883553226c84fc399395b73bded2ba7d388cc88f7`.
+Generate the complete In-the-Wild manifest before running these comparisons, and complete Section 12 after any retraining before running this analysis. The manifest must contain `path,label,speaker,attack,split` columns in the original metadata order, with 31,779 rows and 54 speakers.
 
-Every score vector must align exactly with the manifest's labels. Missing audio can break that alignment.
+The original manifest SHA-256, `e1f222b9363192467ea6614883553226c84fc399395b73bded2ba7d388cc88f7`, depends on the local audio root path and is recorded for provenance only. For a rebuilt manifest, verify the row count, speaker count, and exact label alignment, then compare the SHA-256 of the ordered `basename,label,speaker,attack,split` rows, where basename is the relative audio filename: `c365ea193953ce0aca78fc2a3be8c7b1ad7b48bc5da047963451bd85967110fb`.
+
+Verify a rebuilt manifest with:
+
+```bash
+"$PY" - <<'PY'
+import csv
+import hashlib
+import pathlib
+
+with open("data/manifests/in_the_wild.csv", encoding="utf-8") as handle:
+    rows = [row for row in csv.DictReader(handle) if row["split"] == "eval"]
+payload = "".join(
+    f"{pathlib.PurePosixPath(row['path'].replace('\\', '/')).name},{row['label']},{row['speaker']},{row['attack']},{row['split']}\n"
+    for row in rows
+).encode()
+print(len(rows), len({row["speaker"] for row in rows}), hashlib.sha256(payload).hexdigest())
+PY
+```
+
+Expected output: `31779 54 c365ea193953ce0aca78fc2a3be8c7b1ad7b48bc5da047963451bd85967110fb`.
+
+Every score vector must align exactly with the manifest's labels. Missing audio can break that alignment. Retained NPZ files contain no utterance identifiers, so this verifies class order only and cannot independently prove exact trial identity. For new score archives, record relative trial identifiers and require exact ordered equality across methods and the manifest.
 
 ```bash
 speaker_cmp() {
@@ -344,7 +386,7 @@ speaker_cmp results/fl_r18_logmel/resnet18_fl_by_attack \
   results/flkd_r18_logmel/resnet18_fl_kd_by_attack
 ```
 
-Positive delta A minus B means method B has lower EER. These are final-round speaker-cluster sensitivity intervals for fixed score files. They are not intervals for development-selected table cells and do not test population-level algorithm superiority.
+Positive delta A minus B means method B has lower EER. These intervals use final-round federated scores and development-selected centralized/KD scores. They do not describe development-selected federated rounds or three-seed aggregate means. Centralized/KD comparisons use the same development-selected checkpoints as their per-run JSON metrics. They do not test population-level algorithm superiority.
 
 `results/analysis/paired_bootstrap.txt` is the historical trial-level analysis. `results/analysis/paired_bootstrap_speaker.txt` is the corrected speaker-cluster analysis used in the paper.
 
@@ -356,7 +398,7 @@ Final-model score files can be regenerated from ignored checkpoints, manifests, 
 "$PY" scripts/rescore_checkpoints.py results/*
 ```
 
-The rescore script preserves existing tagged NPZ files and skips those runs. After retraining, move the old score files to a backup directory outside the repository before running this command. Otherwise, the newly trained checkpoints will not replace the retained reference scores.
+The script skips a run only when both tagged NPZ files exist. Otherwise, it writes both files. After retraining, move retained run JSON and NPZ files to a backup outside the repository before running this command so the new checkpoints replace the retained reference scores. Complete this step before Section 11.
 
 Federated runs save final-round checkpoints only. Development-selected federated checkpoints are unavailable, so final-round score analyses cannot be regenerated as development-selected analyses.
 

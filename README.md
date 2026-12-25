@@ -22,7 +22,7 @@ Run the CPU tests:
 make test PY=python3
 ```
 
-Expected result: **76 tests passed**. The suite uses synthetic data and does not download datasets or pretrained weights.
+Expected result: **82 tests passed**. The suite uses synthetic data and does not download datasets or pretrained weights.
 
 Regenerate all aggregate rows from the committed JSON files:
 
@@ -35,13 +35,15 @@ The first command uses final federated rounds. The second selects each federated
 
 ## Full reproduction
 
+The retained results are historical artifacts. Original run JSON files do not record a source revision or complete runtime fingerprint, so this public revision cannot be certified as the exact producer of every historical run. Full training commands are a reference reproduction procedure, not a guarantee of bit-identical results. See `PROVENANCE.md` for this boundary and for JSON-only checks that are directly verified.
+
 Full training requires the original datasets, feature generation, pretrained ImageNet weights, and suitable GPU time. Checkpoints are not included, so this release does not provide out-of-box inference on new audio.
 
 See [docs/REPRODUCING.md](docs/REPRODUCING.md) for experiment commands, teacher dependencies, seeds, manifests, and analysis steps. Install the PyTorch build appropriate for your platform if the pinned generic package does not match your CUDA setup.
 
 ## Official dataset sources
 
-Datasets are not redistributed in this repository.
+Dataset audio and metadata files are not redistributed in this repository. Score archives include derived binary label arrays from both corpora, with separate terms described in `LICENSE-RESULTS.md`.
 
 - [ASVspoof 2019](https://datashare.ed.ac.uk/handle/10283/3336): use the LA training, development, evaluation, and protocol files.
 - [In-the-Wild](https://deepfake-total.com/in_the_wild): use the released audio and metadata from Müller et al. (2022).
@@ -71,11 +73,15 @@ results/          per-run JSON metrics, retained score archives, and analysis ou
 docs/             reproduction instructions
 ```
 
-Labels are 0 for bona-fide and 1 for spoof. Scores are P(spoof). EER is computed from the ROC curve with linear interpolation at the crossing. Main experimental claims use seeds 42, 43, and 44 and report mean and sample standard deviation. Model selection uses ASVspoof development EER only.
+Labels are 0 for bona-fide and 1 for spoof. Scores are P(spoof). EER is computed from the ROC curve with linear interpolation at the crossing. Main experimental claims use seeds 42, 43, and 44 and report mean and sample standard deviation. Checkpoint, round, and FedProx mu selection within each run uses ASVspoof development EER only; later design choices were influenced by In-the-Wild results, as disclosed above.
 
 ## Citation
 
 Software authors are Cătălin-Alexandru Rîpanu, Iulian-Marius Tăiatu, and Andrei-Cătălin Poață. See `CITATION.cff` for software citation metadata.
+
+This work builds on the master's dissertation of Iulian-Marius Tăiatu:
+
+> Tăiatu, I.-M. (2026). *Generalized Audio Deepfake Detection Using Federated Knowledge Distillation*. Master's dissertation, National University of Science and Technology POLITEHNICA Bucharest, Faculty of Automatic Control and Computers, Computer Science and Engineering Department.
 
 The associated paper authors are Cătălin-Alexandru Rîpanu, Iulian-Marius Tăiatu, Mircea Timpuriu, Dumitru-Clementin Cercel, and Florin Pop:
 
@@ -83,4 +89,4 @@ The associated paper authors are Cătălin-Alexandru Rîpanu, Iulian-Marius Tăi
 
 ## License
 
-Code is released under the MIT License; see `LICENSE`. Dataset licenses and terms remain with their respective owners. The repository layout follows common research-code conventions inspired by the [ashleve/lightning-hydra-template](https://github.com/ashleve/lightning-hydra-template).
+Code is released under the MIT License; see `LICENSE`. Result data have separate dataset-derived terms and attribution requirements, including the ODC Attribution License for ASVspoof-derived content and CC BY-NC 4.0 for In-the-Wild-derived content. See `LICENSE-RESULTS.md` before redistributing results or using them commercially. The repository layout follows common research-code conventions inspired by the [ashleve/lightning-hydra-template](https://github.com/ashleve/lightning-hydra-template).

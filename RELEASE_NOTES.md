@@ -1,4 +1,4 @@
-# Release 0.1.0
+# Release 0.1.1
 
 ## Release contents
 
@@ -8,31 +8,38 @@
 - Canonical final-round and development-selected aggregate tables.
 - Trial-level and corrected speaker-cluster paired analyses.
 - Official dataset preparation commands and a full reproduction guide.
-- MIT license, aligned three-contributor attribution, and software citation metadata.
+- MIT software license, separate result-data license notices, aligned contributor attribution, and software citation metadata.
 
-## Cleanup in this release
+## Final review corrections
 
-- Removed the personal dataset-sharing link and stale paper metadata.
-- Removed the superseded `dp_clip10_sigma0.01` run, two legacy untagged score archives, and the failed `build.out` log.
-- Regenerated canonical tables without one-seed probes or obsolete results.
-- Sanitized local manifest paths and removed environment-warning residue from analysis text.
-- Added defensive ignore rules for credentials, internal documents, manuscript folders, and generated artifacts.
-- Made the Makefile Python default portable and pinned the validated environment.
-- Clarified shared model-state element counts versus trainable parameter counts.
-- Included the reviewed speaker-bootstrap implementation, tests, and sanitized report.
+- Clarified training and rescore order to prevent mixing new centralized scores with retained federated scores.
+- Documented exact rescore skip behavior and the need to back up retained results before retraining.
+- Added `LICENSE-RESULTS.md` for derived labels, original scores, metrics, attribution, and noncommercial conditions.
+- Added a path-independent `basename,label,speaker,attack,split` manifest checksum for verification after rebuilding.
+- Added the complete dissertation reference and the five-author paper reference to citation metadata.
+- Aligned author names, version metadata, and checkpoint/round-selection wording.
+- Removed a nonexistent confidence-gating claim and stale internal-document references.
+- Replaced unsafe Python-path placeholders and neutralized internal review comments.
+- Repaired all 18 stale MFCC score-file references without changing metrics.
+- Added explicit validation for dataset labels and federated mode/strategy values.
+- Marked the historical trial-level report as superseded and corrected zero-tail bootstrap bounds.
+- Clarified conditional seed-spread scope, trial-identity limits, result provenance, and rescore tolerances.
+- Replaced privacy-preserving figure labels with accurate audio-locality wording.
+- Added a working `features` target and explicit cache-concurrency and clean-restart instructions.
 
 ## Validation
 
-- 76 CPU tests passed in the quantum environment, with one existing PyTorch warning.
-- Python wheel build succeeded.
-- Source, scripts, and tests passed byte compilation.
+- 82 CPU tests passed in a Python 3.12 environment, with one existing PyTorch warning.
 - Canonical aggregation verified 32 configurations and 96 runs, with three seeds for every configuration.
-- Canonical table diffs contain only removal of one-seed probes and the obsolete DP row.
+- All 27 Markdown Bash blocks passed syntax checks.
+- Python wheel `fedkd_add-0.1.1-py3-none-any.whl` built successfully.
+- `CITATION.cff` validates against the official CFF 1.2 schema.
+- All 214 retained NPZ archives contain only one-dimensional `scores` and `labels` arrays of equal length, with finite probabilities and binary labels.
 
-See `docs/REPRODUCING.md` and `results/README.md` for usage and evidence provenance.
+See `docs/REPRODUCING.md`, `results/README.md`, and `LICENSE-RESULTS.md` for usage, evidence provenance, and result-data terms.
 
 ## Release provenance
 
-This repository starts from a clean snapshot of the validated research release. Internal development history remains in a separate private archive and is not included here.
+Version 0.1.0 remains available unchanged. Version 0.1.1 applies the final public-review corrections without importing internal development history. No raw audio, model checkpoints, submodules, symbolic links, or Git LFS objects are included.
 
-All 214 retained NPZ archives were checked before publication. They contain only one-dimensional `scores` and `labels` arrays of equal length, with finite probabilities and binary labels. No raw audio, model checkpoints, submodules, symbolic links, or Git LFS objects are included.
+Original run JSON files do not record source revisions or complete runtime fingerprints. Retained results are historical artifacts, and full training commands are a reference procedure rather than a guarantee of bit-identical output from this public revision. See `PROVENANCE.md`.

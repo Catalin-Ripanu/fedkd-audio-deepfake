@@ -38,6 +38,10 @@ from fedkd_add.utils import seed_everything  # noqa: E402
 
 def main() -> None:
     cfg = load_config()
+    if cfg.fed.mode not in {"fl", "fl_kd"}:
+        raise ValueError(f"Unknown fed.mode {cfg.fed.mode!r}; expected 'fl' or 'fl_kd'")
+    if cfg.fed.strategy not in {"fedavg", "fedprox", "fedavgm"}:
+        raise ValueError(f"Unknown fed.strategy {cfg.fed.strategy!r}; expected 'fedavg', 'fedprox', or 'fedavgm'")
     seed_everything(cfg.seed)
     train_ds, loaders = standard_loaders(cfg)
 

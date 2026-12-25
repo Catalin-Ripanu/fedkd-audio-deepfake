@@ -1,6 +1,6 @@
 # Data
 
-Datasets are NOT committed. Expected local layout after download:
+Dataset audio and metadata files are not committed. Score archives elsewhere in the repository include derived binary labels covered by `LICENSE-RESULTS.md`. Expected local layout after download:
 
 ## ASVspoof 2019 LA (in-domain: train/dev/eval)
 
@@ -10,7 +10,7 @@ Needed subset: `LA.zip` → unzip to e.g. `/data/asvspoof2019/LA/` containing
 `ASVspoof2019_LA_cm_protocols/`.
 
 ```bash
-<path_to_your_python_bin_from_your_conda_env> scripts/prepare_asvspoof.py \
+python3 scripts/prepare_asvspoof.py \
     --root /data/asvspoof2019/LA --out data/manifests/asvspoof_la.csv
 ```
 
@@ -24,7 +24,7 @@ Unzip to e.g. `/data/in_the_wild/release_in_the_wild/` (contains `meta.csv`
 and the wav files).
 
 ```bash
-<path_to_your_python_bin_from_your_conda_env> scripts/prepare_itw.py \
+python3 scripts/prepare_itw.py \
     --root /data/in_the_wild/release_in_the_wild \
     --out data/manifests/in_the_wild.csv
 ```
@@ -36,10 +36,10 @@ Expected: 31,779 rows (19,963 bona-fide / 11,816 spoof), all split='eval'.
 
 ```bash
 for K in mfcc lfcc logmel; do
-  <path_to_your_python_bin_from_your_conda_env> scripts/precompute_features.py \
+  python3 scripts/precompute_features.py \
       data.features_dir=features_cache/$K data.feature.kind=$K \
       manifest=data/manifests/asvspoof_la.csv
-  <path_to_your_python_bin_from_your_conda_env> scripts/precompute_features.py \
+  python3 scripts/precompute_features.py \
       data.features_dir=features_cache/$K data.feature.kind=$K \
       manifest=data/manifests/in_the_wild.csv
 done

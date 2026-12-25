@@ -3,8 +3,8 @@ message: "If you use this software, please cite it and the associated ICAART 202
 title: "FedKD Audio Deepfake Detection"
 type: software
 license: MIT
-version: 0.1.0
-date-released: 2026-12-25
+version: 0.1.1
+date-released: "2026-12-25"
 repository-code: "https://github.com/Catalin-Ripanu/fedkd-audio-deepfake"
 authors:
   - family-names: "Rîpanu"
@@ -19,3 +19,29 @@ keywords:
   - knowledge distillation
   - anti-spoofing
   - cross-corpus evaluation
+references:
+  - type: conference-paper
+    title: "Combining Federated Learning and Knowledge Distillation for Audio Deepfake Detection: A Study across Different Corpora"
+    authors:
+      - family-names: "Rîpanu"
+        given-names: "Cătălin-Alexandru"
+      - family-names: "Tăiatu"
+        given-names: "Iulian-Marius"
+      - family-names: "Timpuriu"
+        given-names: "Mircea"
+      - family-names: "Cercel"
+        given-names: "Dumitru-Clementin"
+      - family-names: "Pop"
+        given-names: "Florin"
+    collection-title: "International Conference on Agents and Artificial Intelligence (ICAART 2027)"
+    year: 2027
+    notes: "Accepted as a short paper."
+  - type: thesis
+    title: "Generalized Audio Deepfake Detection Using Federated Knowledge Distillation"
+    authors:
+      - family-names: "Tăiatu"
+        given-names: "Iulian-Marius"
+    year: 2026
+    publisher:
+      name: "National University of Science and Technology POLITEHNICA Bucharest"
+    notes: "Master's dissertation, Faculty of Automatic Control and Computers, Computer Science and Engineering Department."
