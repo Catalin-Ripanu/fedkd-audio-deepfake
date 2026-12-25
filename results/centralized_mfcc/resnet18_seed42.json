@@ -1,0 +1,167 @@
+{
+  "config": {
+    "exp_name": "centralized_mfcc",
+    "seed": 42,
+    "device": "cuda",
+    "data": {
+      "asvspoof_manifest": "data/manifests/asvspoof_la.csv",
+      "itw_manifest": "data/manifests/in_the_wild.csv",
+      "audio_root": "",
+      "features_dir": "features_cache/mfcc",
+      "feature": {
+        "kind": "mfcc",
+        "sample_rate": 16000,
+        "n_coeffs": 40,
+        "n_fft": 1024,
+        "hop_length": 512,
+        "duration": 4.0,
+        "normalize": true
+      },
+      "batch_size": 32,
+      "num_workers": 8,
+      "eval_batch_size": 128
+    },
+    "model": {
+      "name": "resnet18",
+      "pretrained": true,
+      "num_classes": 2,
+      "input_size": 224
+    },
+    "train": {
+      "epochs": 20,
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "patience": 3,
+      "class_weighted": false
+    },
+    "kd": {
+      "temperature": 4.0,
+      "alpha": 0.5,
+      "aggregation": "uniform",
+      "weight_temperature": 1.0,
+      "teacher_models": [],
+      "teacher_ckpts": []
+    },
+    "fed": {
+      "n_clients": 4,
+      "rounds": 10,
+      "local_epochs": 4,
+      "strategy": "fedavg",
+      "fedprox_mu": 0.01,
+      "server_momentum": 0.9,
+      "mode": "fl",
+      "partition": "dirichlet",
+      "alpha": 0.5,
+      "teacher_model": "resnet50",
+      "teacher_epochs": 20
+    },
+    "eval": {
+      "bootstrap": 1000
+    },
+    "out_dir": "results"
+  },
+  "n_parameters": 11171266,
+  "best_val_eer": 0.0066718995290423865,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.050846120773708176,
+      "val_eer": 0.06086293505561535
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.014778051886659746,
+      "val_eer": 0.14742818971275884
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.009990627481763412,
+      "val_eer": 0.02943485086342229
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0070230464262756465,
+      "val_eer": 0.0282574568288854
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.007346324565816291,
+      "val_eer": 0.015698587127158554
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0041796516347474685,
+      "val_eer": 0.030612244897959183
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.006158781223695416,
+      "val_eer": 0.0855310369573018
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.004921412652352126,
+      "val_eer": 0.0066718995290423865
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.005898939460593414,
+      "val_eer": 0.02197802197802198
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.007599599221176992,
+      "val_eer": 0.03848223896663083
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.001562780911556887,
+      "val_eer": 0.015698587127158554
+    }
+  ],
+  "metrics": {
+    "in_domain": {
+      "accuracy": 0.784381711750916,
+      "balanced_accuracy": 0.8775526420430463,
+      "f1_spoof": 0.8634399615924891,
+      "auroc": 0.9800894817733181,
+      "eer": 0.06408691024075641,
+      "eer_threshold": 0.0020962672125473363,
+      "n": 71237,
+      "eer_ci95": [
+        0.061959953281229385,
+        0.06662615176588282
+      ],
+      "per_attack_eer": {
+        "A07": 0.022792022792022748,
+        "A08": 0.05710401087695445,
+        "A09": 0.006526172671651937,
+        "A10": 0.021164021164021163,
+        "A11": 0.01971447994561523,
+        "A12": 0.02523402523402518,
+        "A13": 0.017704517704517753,
+        "A14": 0.031815091774303195,
+        "A15": 0.018626784500339905,
+        "A16": 0.013227513227513255,
+        "A17": 0.24568320870156357,
+        "A18": 0.06213460231135282,
+        "A19": 0.07559483344663494
+      },
+      "scores_file": "scores_in_domain.npz"
+    },
+    "out_domain": {
+      "accuracy": 0.37279335410176534,
+      "balanced_accuracy": 0.3857983113377216,
+      "f1_spoof": 0.341047341973023,
+      "auroc": 0.3329290322845402,
+      "eer": 0.6217502379401894,
+      "eer_threshold": 0.6615971066858238,
+      "n": 31779,
+      "eer_ci95": [
+        0.6163684010736606,
+        0.6264427629698962
+      ],
+      "scores_file": "scores_out_domain.npz"
+    }
+  }
+}

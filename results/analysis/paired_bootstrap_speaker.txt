@@ -1,0 +1,58 @@
+# Paired speaker-cluster bootstrap
+# Generated 2026-08-01 from retained final-round score vectors.
+# Speakers are sampled with replacement; every utterance of each sampled speaker is retained.
+# Intervals describe evaluation-corpus uncertainty for fixed scores, not algorithm-population significance.
+
+paired speaker bootstrap (eer, out_domain), delta = A - B, A = results/centralized_mfcc/resnet18, B = results/flkd_r18/resnet18_fl_kd_by_attack
+  manifest: data/manifests/in_the_wild.csv  sha256=e1f222b9363192467ea6614883553226c84fc399395b73bded2ba7d388cc88f7  trials=31779  speakers=54
+  seed 42: d = +23.04 pp  CI95 [+16.97, +30.18]  p_boot = 0.001  valid=1000  rejected=0  (CI excludes 0)
+  seed 43: d = +9.28 pp  CI95 [+4.35, +15.50]  p_boot = 0.002  valid=1000  rejected=0  (CI excludes 0)
+  seed 44: d = +0.68 pp  CI95 [-2.26, +4.79]  p_boot = 0.600  valid=1000  rejected=0
+  across seeds: mean d = +11.00 pp (std 11.28 over 3 seeds) — all same sign
+  note: speaker-level CIs cover eval-set sampling for fixed score vectors only; seed spread is the training-variability axis — neither is an algorithm-population significance test.
+  LaTeX: $+11.00$\,pp (seed std $11.28$; speaker-level CI excludes 0 in 2/3 seeds)
+
+paired speaker bootstrap (eer, out_domain), delta = A - B, A = results/fl_r18/resnet18_fl_by_attack, B = results/flkd_r18/resnet18_fl_kd_by_attack
+  manifest: data/manifests/in_the_wild.csv  sha256=e1f222b9363192467ea6614883553226c84fc399395b73bded2ba7d388cc88f7  trials=31779  speakers=54
+  seed 42: d = -4.69 pp  CI95 [-8.27, -1.52]  p_boot = 0.002  valid=1000  rejected=0  (CI excludes 0)
+  seed 43: d = -1.47 pp  CI95 [-4.14, +1.98]  p_boot = 0.404  valid=1000  rejected=0
+  seed 44: d = +12.50 pp  CI95 [+8.53, +15.42]  p_boot = 0.001  valid=1000  rejected=0  (CI excludes 0)
+  across seeds: mean d = +2.11 pp (std 9.14 over 3 seeds) — MIXED sign
+  note: speaker-level CIs cover eval-set sampling for fixed score vectors only; seed spread is the training-variability axis — neither is an algorithm-population significance test.
+  LaTeX: $+2.11$\,pp (seed std $9.14$; speaker-level CI excludes 0 in 2/3 seeds)
+
+paired speaker bootstrap (eer, out_domain), delta = A - B, A = results/mtkd_uniform/resnet18, B = results/mtkd_entropy/resnet18
+  manifest: data/manifests/in_the_wild.csv  sha256=e1f222b9363192467ea6614883553226c84fc399395b73bded2ba7d388cc88f7  trials=31779  speakers=54
+  seed 42: d = +1.48 pp  CI95 [-0.06, +2.69]  p_boot = 0.062  valid=1000  rejected=0
+  seed 43: d = +0.92 pp  CI95 [-0.40, +2.52]  p_boot = 0.178  valid=1000  rejected=0
+  seed 44: d = +2.57 pp  CI95 [-0.55, +5.80]  p_boot = 0.112  valid=1000  rejected=0
+  across seeds: mean d = +1.66 pp (std 0.84 over 3 seeds) — all same sign
+  note: speaker-level CIs cover eval-set sampling for fixed score vectors only; seed spread is the training-variability axis — neither is an algorithm-population significance test.
+  LaTeX: $+1.66$\,pp (seed std $0.84$; speaker-level CI excludes 0 in 0/3 seeds)
+
+paired speaker bootstrap (eer, out_domain), delta = A - B, A = results/centralized_mfcc/resnet18, B = results/centralized_logmel/resnet18
+  manifest: data/manifests/in_the_wild.csv  sha256=e1f222b9363192467ea6614883553226c84fc399395b73bded2ba7d388cc88f7  trials=31779  speakers=54
+  seed 42: d = +23.63 pp  CI95 [+17.28, +32.95]  p_boot = 0.001  valid=1000  rejected=0  (CI excludes 0)
+  seed 43: d = +5.58 pp  CI95 [-1.79, +13.14]  p_boot = 0.138  valid=1000  rejected=0
+  seed 44: d = +0.53 pp  CI95 [-2.25, +3.41]  p_boot = 0.696  valid=1000  rejected=0
+  across seeds: mean d = +9.91 pp (std 12.14 over 3 seeds) — all same sign
+  note: speaker-level CIs cover eval-set sampling for fixed score vectors only; seed spread is the training-variability axis — neither is an algorithm-population significance test.
+  LaTeX: $+9.91$\,pp (seed std $12.14$; speaker-level CI excludes 0 in 1/3 seeds)
+
+paired speaker bootstrap (eer, out_domain), delta = A - B, A = results/centralized_logmel/resnet50, B = results/fl_r50_logmel/resnet50_fl_by_attack
+  manifest: data/manifests/in_the_wild.csv  sha256=e1f222b9363192467ea6614883553226c84fc399395b73bded2ba7d388cc88f7  trials=31779  speakers=54
+  seed 42: d = +18.51 pp  CI95 [+14.33, +22.02]  p_boot = 0.001  valid=1000  rejected=0  (CI excludes 0)
+  seed 43: d = -5.18 pp  CI95 [-9.12, -1.29]  p_boot = 0.010  valid=1000  rejected=0  (CI excludes 0)
+  seed 44: d = +6.70 pp  CI95 [+2.06, +10.83]  p_boot = 0.002  valid=1000  rejected=0  (CI excludes 0)
+  across seeds: mean d = +6.68 pp (std 11.84 over 3 seeds) — MIXED sign
+  note: speaker-level CIs cover eval-set sampling for fixed score vectors only; seed spread is the training-variability axis — neither is an algorithm-population significance test.
+  LaTeX: $+6.68$\,pp (seed std $11.84$; speaker-level CI excludes 0 in 3/3 seeds)
+
+paired speaker bootstrap (eer, out_domain), delta = A - B, A = results/fl_r18_logmel/resnet18_fl_by_attack, B = results/flkd_r18_logmel/resnet18_fl_kd_by_attack
+  manifest: data/manifests/in_the_wild.csv  sha256=e1f222b9363192467ea6614883553226c84fc399395b73bded2ba7d388cc88f7  trials=31779  speakers=54
+  seed 42: d = +1.24 pp  CI95 [-1.29, +4.24]  p_boot = 0.294  valid=1000  rejected=0
+  seed 43: d = +5.10 pp  CI95 [+2.42, +8.03]  p_boot = 0.004  valid=1000  rejected=0  (CI excludes 0)
+  seed 44: d = +1.73 pp  CI95 [-2.14, +4.77]  p_boot = 0.324  valid=1000  rejected=0
+  across seeds: mean d = +2.69 pp (std 2.10 over 3 seeds) — all same sign
+  note: speaker-level CIs cover eval-set sampling for fixed score vectors only; seed spread is the training-variability axis — neither is an algorithm-population significance test.
+  LaTeX: $+2.69$\,pp (seed std $2.10$; speaker-level CI excludes 0 in 1/3 seeds)

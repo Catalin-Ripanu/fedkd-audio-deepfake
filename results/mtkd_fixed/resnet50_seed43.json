@@ -1,0 +1,181 @@
+{
+  "config": {
+    "exp_name": "mtkd_fixed",
+    "seed": 43,
+    "device": "cuda",
+    "data": {
+      "asvspoof_manifest": "data/manifests/asvspoof_la.csv",
+      "itw_manifest": "data/manifests/in_the_wild.csv",
+      "audio_root": "",
+      "features_dir": "features_cache/mfcc",
+      "feature": {
+        "kind": "mfcc",
+        "sample_rate": 16000,
+        "n_coeffs": 40,
+        "n_fft": 1024,
+        "hop_length": 512,
+        "duration": 4.0,
+        "normalize": true
+      },
+      "batch_size": 32,
+      "num_workers": 8,
+      "eval_batch_size": 128
+    },
+    "model": {
+      "name": "resnet50",
+      "pretrained": true,
+      "num_classes": 2,
+      "input_size": 224
+    },
+    "train": {
+      "epochs": 20,
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "patience": 3,
+      "class_weighted": false
+    },
+    "kd": {
+      "temperature": 4.0,
+      "alpha": 0.5,
+      "aggregation": "fixed",
+      "weight_temperature": 1.0,
+      "teacher_models": [
+        "resnet18",
+        "resnet50",
+        "vit_b_16"
+      ],
+      "teacher_ckpts": [
+        "results/centralized_mfcc/resnet18_seed43.pt",
+        "results/centralized_mfcc/resnet50_seed43.pt",
+        "results/centralized_mfcc/vit_b_16_seed43.pt"
+      ],
+      "teacher_weights": [
+        0.36088,
+        0.37054,
+        0.26858
+      ]
+    },
+    "fed": {
+      "n_clients": 4,
+      "rounds": 10,
+      "local_epochs": 4,
+      "strategy": "fedavg",
+      "fedprox_mu": 0.01,
+      "server_momentum": 0.9,
+      "mode": "fl",
+      "partition": "dirichlet",
+      "alpha": 0.5,
+      "partition_seed": null,
+      "teacher_model": "resnet50",
+      "teacher_epochs": 20,
+      "teacher_cache": null
+    },
+    "eval": {
+      "bootstrap": 1000
+    },
+    "out_dir": "results"
+  },
+  "best_val_eer": 0.02119309262166405,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.21773265906719852,
+      "val_eer": 0.03422138500179406
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.04397871810708298,
+      "val_eer": 0.02892895586652311
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.033835992462797004,
+      "val_eer": 0.023940345368916798
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.02371168229259757,
+      "val_eer": 0.026417294581987827
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.024017906881767966,
+      "val_eer": 0.03475959813419449
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.03386861278666113,
+      "val_eer": 0.021585557299843013
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.02015633692804217,
+      "val_eer": 0.025430570505920347
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.015256864462993213,
+      "val_eer": 0.02119309262166405
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.03161678430788519,
+      "val_eer": 0.02629513343799058
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.02000633656441396,
+      "val_eer": 0.02484750627915322
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.013254603923483745,
+      "val_eer": 0.024040186580552514
+    }
+  ],
+  "metrics": {
+    "in_domain": {
+      "accuracy": 0.8580232182714039,
+      "balanced_accuracy": 0.9027922105106647,
+      "f1_spoof": 0.9144693446088795,
+      "auroc": 0.9680106576514044,
+      "eer": 0.09644344259728876,
+      "eer_threshold": 0.049086737544310664,
+      "n": 71237,
+      "eer_ci95": [
+        0.09311106263725043,
+        0.09994635856008245
+      ],
+      "per_attack_eer": {
+        "A07": 0.008837525492861998,
+        "A08": 0.05152957171991842,
+        "A09": 0.0025832766825288917,
+        "A10": 0.009789259007477907,
+        "A11": 0.00938137321549966,
+        "A12": 0.008701563562202584,
+        "A13": 0.007070020394289599,
+        "A14": 0.00938137321549966,
+        "A15": 0.006662134602311353,
+        "A16": 0.013431013431013383,
+        "A17": 0.2908017908017908,
+        "A18": 0.19184228416043508,
+        "A19": 0.11334961334961335
+      },
+      "scores_file": "resnet50_seed43_scores_in_domain.npz"
+    },
+    "out_domain": {
+      "accuracy": 0.4622864155574436,
+      "balanced_accuracy": 0.5371935711397839,
+      "f1_spoof": 0.5342346271260358,
+      "auroc": 0.5560583584370422,
+      "eer": 0.45116790792146244,
+      "eer_threshold": 0.9766751379001641,
+      "n": 31779,
+      "eer_ci95": [
+        0.44540705476564024,
+        0.4569167966829691
+      ],
+      "scores_file": "resnet50_seed43_scores_out_domain.npz"
+    }
+  }
+}

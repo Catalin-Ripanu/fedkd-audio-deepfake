@@ -1,0 +1,43 @@
+# Paired trial-level bootstrap (regenerated 2026-07-13)
+paired bootstrap (eer, out_domain), delta = A - B, A = results/centralized_mfcc/resnet18, B = results/flkd_r18/resnet18_fl_kd_by_attack
+  seed 42: d = +23.04 pp  CI95 [+22.43, +23.68]  p_boot = 0.001  (CI excludes 0)
+  seed 43: d = +9.28 pp  CI95 [+8.68, +9.77]  p_boot = 0.001  (CI excludes 0)
+  seed 44: d = +0.68 pp  CI95 [+0.18, +1.26]  p_boot = 0.010  (CI excludes 0)
+  across seeds: mean d = +11.00 pp (std 11.28 over 3 seeds) — all same sign
+  note: trial-level CIs cover eval-set sampling only; seed spread is the training-variability axis — report both in the paper.
+  LaTeX: $+11.00$\,pp (seed std $11.28$; trial-level CI excludes 0 in 3/3 seeds)
+paired bootstrap (eer, out_domain), delta = A - B, A = results/fl_r18/resnet18_fl_by_attack, B = results/flkd_r18/resnet18_fl_kd_by_attack
+  seed 42: d = -4.69 pp  CI95 [-5.12, -4.22]  p_boot = 0.001  (CI excludes 0)
+  seed 43: d = -1.47 pp  CI95 [-1.89, -1.05]  p_boot = 0.001  (CI excludes 0)
+  seed 44: d = +12.50 pp  CI95 [+11.98, +13.02]  p_boot = 0.001  (CI excludes 0)
+  across seeds: mean d = +2.11 pp (std 9.14 over 3 seeds) — MIXED sign
+  note: trial-level CIs cover eval-set sampling only; seed spread is the training-variability axis — report both in the paper.
+  LaTeX: $+2.11$\,pp (seed std $9.14$; trial-level CI excludes 0 in 3/3 seeds)
+paired bootstrap (eer, out_domain), delta = A - B, A = results/mtkd_uniform/resnet18, B = results/mtkd_entropy/resnet18
+  seed 42: d = +1.48 pp  CI95 [+1.18, +1.84]  p_boot = 0.001  (CI excludes 0)
+  seed 43: d = +0.92 pp  CI95 [+0.58, +1.28]  p_boot = 0.001  (CI excludes 0)
+  seed 44: d = +2.57 pp  CI95 [+2.08, +2.93]  p_boot = 0.001  (CI excludes 0)
+  across seeds: mean d = +1.66 pp (std 0.84 over 3 seeds) — all same sign
+  note: trial-level CIs cover eval-set sampling only; seed spread is the training-variability axis — report both in the paper.
+  LaTeX: $+1.66$\,pp (seed std $0.84$; trial-level CI excludes 0 in 3/3 seeds)
+paired bootstrap (eer, out_domain), delta = A - B, A = results/centralized_mfcc/resnet18, B = results/centralized_logmel/resnet18
+  seed 42: d = +23.63 pp  CI95 [+22.99, +24.31]  p_boot = 0.001  (CI excludes 0)
+  seed 43: d = +5.58 pp  CI95 [+4.89, +6.23]  p_boot = 0.001  (CI excludes 0)
+  seed 44: d = +0.53 pp  CI95 [-0.03, +1.10]  p_boot = 0.068
+  across seeds: mean d = +9.91 pp (std 12.14 over 3 seeds) — all same sign
+  note: trial-level CIs cover eval-set sampling only; seed spread is the training-variability axis — report both in the paper.
+  LaTeX: $+9.91$\,pp (seed std $12.14$; trial-level CI excludes 0 in 2/3 seeds)
+paired bootstrap (eer, out_domain), delta = A - B, A = results/centralized_logmel/resnet50, B = results/fl_r50_logmel/resnet50_fl_by_attack
+  seed 42: d = +18.51 pp  CI95 [+17.94, +19.01]  p_boot = 0.001  (CI excludes 0)
+  seed 43: d = -5.18 pp  CI95 [-5.79, -4.66]  p_boot = 0.001  (CI excludes 0)
+  seed 44: d = +6.70 pp  CI95 [+6.15, +7.24]  p_boot = 0.001  (CI excludes 0)
+  across seeds: mean d = +6.68 pp (std 11.84 over 3 seeds) — MIXED sign
+  note: trial-level CIs cover eval-set sampling only; seed spread is the training-variability axis — report both in the paper.
+  LaTeX: $+6.68$\,pp (seed std $11.84$; trial-level CI excludes 0 in 3/3 seeds)
+paired bootstrap (eer, out_domain), delta = A - B, A = results/fl_r18_logmel/resnet18_fl_by_attack, B = results/flkd_r18_logmel/resnet18_fl_kd_by_attack
+  seed 42: d = +1.24 pp  CI95 [+0.79, +1.70]  p_boot = 0.001  (CI excludes 0)
+  seed 43: d = +5.10 pp  CI95 [+4.64, +5.59]  p_boot = 0.001  (CI excludes 0)
+  seed 44: d = +1.73 pp  CI95 [+1.27, +2.20]  p_boot = 0.001  (CI excludes 0)
+  across seeds: mean d = +2.69 pp (std 2.10 over 3 seeds) — all same sign
+  note: trial-level CIs cover eval-set sampling only; seed spread is the training-variability axis — report both in the paper.
+  LaTeX: $+2.69$\,pp (seed std $2.10$; trial-level CI excludes 0 in 3/3 seeds)

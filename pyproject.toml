@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fedkd_add"
+version = "0.1.0"
+description = "Federated knowledge distillation for cross-corpus audio deepfake detection"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Catalin Ripanu" },
+    { name = "Iulian-Marius Taiatu" },
+    { name = "Andrei-Catalin Poata" },
+]
+dependencies = [
+    "torch>=2.1",
+    "torchaudio>=2.1",
+    "torchvision>=0.16",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "soundfile",
+    "omegaconf",
+    "tqdm",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-mock"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: tests that need > 30s (deselect with '-m \"not slow\"')",
+]

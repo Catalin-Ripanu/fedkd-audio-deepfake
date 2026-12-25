@@ -1,0 +1,70 @@
+# Base configuration. Every script loads this file, optionally merges an
+# experiment overlay (-c configs/<exp>.yaml) and CLI dotlist overrides
+# (e.g. `model.name=resnet50 seed=1`).
+
+exp_name: baseline
+seed: 42
+device: cuda
+
+data:
+  asvspoof_manifest: data/manifests/asvspoof_la.csv
+  itw_manifest: data/manifests/in_the_wild.csv
+  audio_root: ""
+  features_dir: null            # set to features_cache/<kind> after precompute
+  feature:
+    kind: mfcc                  # mfcc | lfcc | logmel  (front-end ablation)
+    sample_rate: 16000
+    n_coeffs: 40
+    n_fft: 1024
+    hop_length: 512
+    duration: 4.0               # fixed clip seconds (crop/pad)
+    normalize: true
+  batch_size: 32
+  num_workers: 8
+  eval_batch_size: 128
+
+model:
+  name: resnet18                # resnet18 | resnet50 | vit_b_16
+  pretrained: true
+  num_classes: 2
+  input_size: 224
+
+train:
+  epochs: 20
+  lr: 2.0e-4
+  weight_decay: 0.0
+  patience: 3                   # early stopping on validation EER
+  class_weighted: false
+
+kd:
+  temperature: 4.0
+  alpha: 0.5
+  aggregation: uniform          # uniform | fixed | entropy (adaptive, ours)
+  weight_temperature: 1.0
+  teacher_models: []            # e.g. [resnet50] or [resnet18, resnet50, vit_b_16]
+  teacher_ckpts: []             # matching checkpoint paths
+
+fed:
+  n_clients: 4
+  rounds: 10
+  local_epochs: 4
+  strategy: fedavg              # fedavg | fedprox | fedavgm
+  fedprox_mu: 0.01
+  server_momentum: 0.9
+  mode: fl                      # fl | fl_kd
+  partition: dirichlet          # iid | dirichlet | by_speaker | by_attack
+  alpha: 0.5                    # Dirichlet concentration
+  partition_seed: null          # pin the client split across seeds (null = use `seed`);
+                                # required when reusing cached fl_kd teachers across seeds
+  teacher_model: resnet50
+  teacher_epochs: 20
+  teacher_cache: null           # dir (repo-relative) for phase-1 teacher ckpts; only
+                                # valid with a pinned partition_seed (see EXPERIMENT_PLAN)
+  dp_clip: 0.0                  # T13 DP-inspired: max L2 of client param delta (0 = off)
+  dp_sigma: 0.0                 # noise-to-clip RATIO: noise vector L2 ~= dp_sigma*dp_clip
+                                # (per-element std = dp_sigma*dp_clip/sqrt(#params); 0 = off)
+
+eval:
+  bootstrap: 1000
+
+out_dir: results

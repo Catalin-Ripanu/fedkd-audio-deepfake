@@ -1,0 +1,147 @@
+{
+  "config": {
+    "exp_name": "kd_r50_to_r18",
+    "seed": 44,
+    "device": "cuda",
+    "data": {
+      "asvspoof_manifest": "data/manifests/asvspoof_la.csv",
+      "itw_manifest": "data/manifests/in_the_wild.csv",
+      "audio_root": "",
+      "features_dir": "features_cache/mfcc",
+      "feature": {
+        "kind": "mfcc",
+        "sample_rate": 16000,
+        "n_coeffs": 40,
+        "n_fft": 1024,
+        "hop_length": 512,
+        "duration": 4.0,
+        "normalize": true
+      },
+      "batch_size": 32,
+      "num_workers": 8,
+      "eval_batch_size": 128
+    },
+    "model": {
+      "name": "resnet18",
+      "pretrained": true,
+      "num_classes": 2,
+      "input_size": 224
+    },
+    "train": {
+      "epochs": 20,
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "patience": 3,
+      "class_weighted": false
+    },
+    "kd": {
+      "temperature": 4.0,
+      "alpha": 0.5,
+      "aggregation": "uniform",
+      "weight_temperature": 1.0,
+      "teacher_models": [
+        "resnet50"
+      ],
+      "teacher_ckpts": [
+        "results/centralized_mfcc/resnet50_seed44.pt"
+      ]
+    },
+    "fed": {
+      "n_clients": 4,
+      "rounds": 10,
+      "local_epochs": 4,
+      "strategy": "fedavg",
+      "fedprox_mu": 0.01,
+      "server_momentum": 0.9,
+      "mode": "fl",
+      "partition": "dirichlet",
+      "alpha": 0.5,
+      "partition_seed": null,
+      "teacher_model": "resnet50",
+      "teacher_epochs": 20,
+      "teacher_cache": null
+    },
+    "eval": {
+      "bootstrap": 1000
+    },
+    "out_dir": "results"
+  },
+  "best_val_eer": 0.02708006279434851,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.3564620722831234,
+      "val_eer": 0.044740973312401885
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.10115646028783294,
+      "val_eer": 0.04960531036957305
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.09011257254877492,
+      "val_eer": 0.02708006279434851
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.055300908691017545,
+      "val_eer": 0.033834335337341336
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.045900666049355526,
+      "val_eer": 0.05171040299906278
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.04646816628959302,
+      "val_eer": 0.03755433907583321
+    }
+  ],
+  "metrics": {
+    "in_domain": {
+      "accuracy": 0.8772688350155116,
+      "balanced_accuracy": 0.9114175415749437,
+      "f1_spoof": 0.9269535721148624,
+      "auroc": 0.966783565152022,
+      "eer": 0.09109449354180829,
+      "eer_threshold": 0.029080022763610238,
+      "n": 71237,
+      "eer_ci95": [
+        0.08831731932191908,
+        0.09390067430047615
+      ],
+      "per_attack_eer": {
+        "A07": 0.013732154996600951,
+        "A08": 0.05955132562882393,
+        "A09": 0.005438477226376614,
+        "A10": 0.014819850441876274,
+        "A11": 0.011599511599511558,
+        "A12": 0.014411964649898029,
+        "A13": 0.016587355540448673,
+        "A14": 0.013324269204622706,
+        "A15": 0.008973487423521415,
+        "A16": 0.016687016687016665,
+        "A17": 0.2653976886471788,
+        "A18": 0.2104192104192104,
+        "A19": 0.11009361009361007
+      },
+      "scores_file": "resnet18_seed44_scores_in_domain.npz"
+    },
+    "out_domain": {
+      "accuracy": 0.47880675918059096,
+      "balanced_accuracy": 0.5464918727777737,
+      "f1_spoof": 0.5362712433855027,
+      "auroc": 0.5605232684019938,
+      "eer": 0.45168561839402893,
+      "eer_threshold": 0.9903703998457614,
+      "n": 31779,
+      "eer_ci95": [
+        0.44673961407172663,
+        0.4578060940719781
+      ],
+      "scores_file": "resnet18_seed44_scores_out_domain.npz"
+    }
+  }
+}

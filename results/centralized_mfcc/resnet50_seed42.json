@@ -1,0 +1,162 @@
+{
+  "config": {
+    "exp_name": "centralized_mfcc",
+    "seed": 42,
+    "device": "cuda",
+    "data": {
+      "asvspoof_manifest": "data/manifests/asvspoof_la.csv",
+      "itw_manifest": "data/manifests/in_the_wild.csv",
+      "audio_root": "",
+      "features_dir": "features_cache/mfcc",
+      "feature": {
+        "kind": "mfcc",
+        "sample_rate": 16000,
+        "n_coeffs": 40,
+        "n_fft": 1024,
+        "hop_length": 512,
+        "duration": 4.0,
+        "normalize": true
+      },
+      "batch_size": 32,
+      "num_workers": 8,
+      "eval_batch_size": 128
+    },
+    "model": {
+      "name": "resnet50",
+      "pretrained": true,
+      "num_classes": 2,
+      "input_size": 224
+    },
+    "train": {
+      "epochs": 20,
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "patience": 3,
+      "class_weighted": false
+    },
+    "kd": {
+      "temperature": 4.0,
+      "alpha": 0.5,
+      "aggregation": "uniform",
+      "weight_temperature": 1.0,
+      "teacher_models": [],
+      "teacher_ckpts": []
+    },
+    "fed": {
+      "n_clients": 4,
+      "rounds": 10,
+      "local_epochs": 4,
+      "strategy": "fedavg",
+      "fedprox_mu": 0.01,
+      "server_momentum": 0.9,
+      "mode": "fl",
+      "partition": "dirichlet",
+      "alpha": 0.5,
+      "teacher_model": "resnet50",
+      "teacher_epochs": 20
+    },
+    "eval": {
+      "bootstrap": 1000
+    },
+    "out_dir": "results"
+  },
+  "n_parameters": 23505858,
+  "best_val_eer": 0.02119309262166405,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.07186002757988069,
+      "val_eer": 0.059654631083202514
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.019333679086351824,
+      "val_eer": 0.07417582417582418
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.014440442691815525,
+      "val_eer": 0.05416012558869702
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.007553937201957126,
+      "val_eer": 0.04610692500897018
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.008860997380375286,
+      "val_eer": 0.0282574568288854
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.007886733480564838,
+      "val_eer": 0.03728414442700157
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.005991362562068098,
+      "val_eer": 0.02119309262166405
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.008949647409365217,
+      "val_eer": 0.05141287284144427
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.006217436806594496,
+      "val_eer": 0.02511773940345369
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0023903955336248735,
+      "val_eer": 0.025510204081632654
+    }
+  ],
+  "metrics": {
+    "in_domain": {
+      "accuracy": 0.8988025885424709,
+      "balanced_accuracy": 0.9135587919356156,
+      "f1_spoof": 0.940692537411664,
+      "auroc": 0.9684918526810489,
+      "eer": 0.08905506458191706,
+      "eer_threshold": 0.27234821038351276,
+      "n": 71237,
+      "eer_ci95": [
+        0.08608663811757174,
+        0.0918140883051924
+      ],
+      "per_attack_eer": {
+        "A07": 0.02338545207341944,
+        "A08": 0.08363858363858367,
+        "A09": 0.009789259007477907,
+        "A10": 0.02256968048946295,
+        "A11": 0.020350020350020315,
+        "A12": 0.023929299796057103,
+        "A13": 0.021889870836165875,
+        "A14": 0.023657375934738274,
+        "A15": 0.016687016687016665,
+        "A16": 0.023249490142760027,
+        "A17": 0.2547926580557444,
+        "A18": 0.22568172568172573,
+        "A19": 0.07573079537729435
+      },
+      "scores_file": "scores_in_domain.npz"
+    },
+    "out_domain": {
+      "accuracy": 0.37033890304918343,
+      "balanced_accuracy": 0.4176404602577056,
+      "f1_spoof": 0.41559579439252337,
+      "auroc": 0.3830706602407412,
+      "eer": 0.5901320243737305,
+      "eer_threshold": 0.9318732869355469,
+      "n": 31779,
+      "eer_ci95": [
+        0.5839601318838069,
+        0.5956762274660128
+      ],
+      "scores_file": "scores_out_domain.npz"
+    }
+  }
+}

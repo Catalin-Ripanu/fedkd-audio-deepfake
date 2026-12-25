@@ -1,0 +1,20 @@
+name: fedkd-add
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - torch==2.10.0
+      - torchaudio==2.10.0
+      - torchvision==0.25.0
+      - numpy==2.2.6
+      - pandas==2.3.3
+      - scikit-learn==1.7.2
+      - soundfile==0.13.1
+      - omegaconf==2.3.0
+      - tqdm==4.67.1
+      - matplotlib==3.10.7
+      - pyyaml==6.0.3
+      - pytest==8.4.2
+      - pytest-mock==3.15.1
