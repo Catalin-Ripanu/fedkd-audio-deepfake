@@ -1,8 +1,8 @@
 # Result files and provenance
 
-This directory contains per-run metrics and retained score vectors. Raw audio, feature caches, and model checkpoints are not included. These are historical artifacts; exact source-revision provenance is not recorded for every run. See `PROVENANCE.md` for the reproduction boundary.
+This directory contains per-run metrics and retained score vectors. Raw audio, feature caches, and model checkpoints are not included. These are historical artifacts; exact source-revision provenance is not recorded for every run. See [PROVENANCE.md](../PROVENANCE.md) for the reproduction boundary.
 
-Result data have separate dataset-derived terms. ASVspoof-derived portions use the ODC Attribution License, and In-the-Wild-derived portions use CC BY-NC 4.0. See `LICENSE-RESULTS.md` for attribution and redistribution requirements.
+Result data have separate dataset-derived terms. ASVspoof-derived portions use the ODC Attribution License, and In-the-Wild-derived portions use CC BY-NC 4.0. See [LICENSE-RESULTS.md](../LICENSE-RESULTS.md) for attribution and redistribution requirements.
 
 ## File formats
 
@@ -43,8 +43,8 @@ Seed-spread scope differs by family. ResNet-50 federated runs vary the partition
 
 - `analysis/tables_dev_round.txt`: aggregate output with development-selected federated rounds.
 - `analysis/tables_final_round.txt`: aggregate output with final federated rounds.
-- `analysis/paired_bootstrap.txt`: earlier trial-level paired bootstrap analysis.
-- `analysis/paired_bootstrap_speaker.txt`: paired speaker-cluster analysis on retained final-round federated score vectors and development-selected centralized/KD score vectors. The manifest path is relative, and its original SHA-256 is recorded for provenance.
+- [analysis/paired_bootstrap.txt](analysis/paired_bootstrap.txt): **superseded trial-level analysis; do not use for paper claims**. Trial resampling ignores within-speaker dependence.
+- [analysis/paired_bootstrap_speaker.txt](analysis/paired_bootstrap_speaker.txt): the corrected speaker-cluster analysis used in the paper, on retained final-round federated score vectors and development-selected centralized/KD score vectors. The manifest path is relative, and its original SHA-256 is recorded for provenance.
 
 Speaker-cluster intervals describe sensitivity of fixed score files to the 54 In-the-Wild speakers. They do not describe development-selected federated rounds or three-seed aggregate means. Centralized/KD comparisons use the same development-selected checkpoints as their per-run JSON metrics. They do not test population-level algorithm superiority.
 
@@ -57,6 +57,6 @@ make -s tables PY=python3 > results/analysis/tables_final_round.txt
 make -s tables-dev PY=python3 > results/analysis/tables_dev_round.txt
 ```
 
-The Makefile allowlist excludes one-seed probes from these canonical aggregates. The score-based bootstrap analyses additionally require the In-the-Wild manifest produced by `scripts/prepare_itw.py`. Dataset audio and metadata files are not redistributed here; derived labels in score archives are covered by `LICENSE-RESULTS.md`.
+The Makefile allowlist excludes one-seed probes from these canonical aggregates. The score-based bootstrap analyses additionally require the In-the-Wild manifest produced by `scripts/prepare_itw.py`. Dataset audio and metadata files are not redistributed here; derived labels in score archives are covered by [LICENSE-RESULTS.md](../LICENSE-RESULTS.md).
 
 The superseded `dp_clip10_sigma0.01` run and two legacy untagged score archives were removed from the release to avoid confusion with the final protocol.

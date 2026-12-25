@@ -387,7 +387,7 @@ speaker_cmp results/fl_r18_logmel/resnet18_fl_by_attack \
 
 Positive delta A minus B means method B has lower EER. These intervals use final-round federated scores and development-selected centralized/KD scores. They do not describe development-selected federated rounds or three-seed aggregate means. Centralized/KD comparisons use the same development-selected checkpoints as their per-run JSON metrics. They do not test population-level algorithm superiority.
 
-`results/analysis/paired_bootstrap.txt` is the historical trial-level analysis. `results/analysis/paired_bootstrap_speaker.txt` is the corrected speaker-cluster analysis used in the paper.
+[results/analysis/paired_bootstrap.txt](../results/analysis/paired_bootstrap.txt) is a **superseded trial-level analysis; do not use it for paper claims**. Trial resampling ignores within-speaker dependence. Use [results/analysis/paired_bootstrap_speaker.txt](../results/analysis/paired_bootstrap_speaker.txt), the corrected speaker-cluster analysis used in the paper.
 
 ## 12. Optional score regeneration and exploratory grid
 

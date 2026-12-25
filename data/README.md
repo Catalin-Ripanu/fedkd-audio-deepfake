@@ -45,5 +45,4 @@ for K in mfcc lfcc logmel; do
 done
 ```
 
-Then set `data.features_dir=features_cache/mfcc` on every training command
-(or add it to an overlay config).
+For each training run, set `data.features_dir` and `data.feature.kind` to the chosen front end. Do not use the MFCC cache for LFCC or log-mel runs. See [the full reproduction guide](../docs/REPRODUCING.md) for the settings for each experiment.

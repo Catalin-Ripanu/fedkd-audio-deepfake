@@ -3,7 +3,7 @@ message: "If you use this software, please cite it and the associated ICAART 202
 title: "FedKD Audio Deepfake Detection"
 type: software
 license: MIT
-version: 0.1.3
+version: 0.1.4
 date-released: "2026-12-25"
 repository-code: "https://github.com/Catalin-Ripanu/fedkd-audio-deepfake"
 authors:
