@@ -1,16 +1,16 @@
-# Release 0.1.2
+# Release 0.1.3
 
 ## Attribution correction
 
 Cătălin-Alexandru Rîpanu is the sole software author listed in `LICENSE`, `pyproject.toml`, and `CITATION.cff`.
 
-Iulian-Marius Tăiatu and Andrei-Cătălin Poață contributed research ideas, intuition, and figures. They are not listed as software authors in this release. See `NOTICE` for the distinction between software authorship, research contributions, thesis provenance, and the five paper authors.
+Iulian-Marius Tăiatu and Andrei-Cătălin Poață contributed research ideas, intuition, and figures. Mircea Timpuriu contributed research ideas, intuition, and helped with writing. These contributors are not listed as software authors in this release. See `NOTICE` for the distinction between software authorship, research contributions, thesis provenance, and the five paper authors.
 
-Versions 0.1.0 and 0.1.1 remain available as historical artifacts. Version 0.1.2 supersedes their author metadata and does not rewrite public history.
+Versions 0.1.0, 0.1.1, and 0.1.2 remain available as historical artifacts. Version 0.1.3 supersedes their author metadata and does not rewrite public history.
 
 ## Release contents
 
-- Centralized, KD, federated, and local-teacher FL code with synthetic CPU tests.
+- Centralized, KD, federated, and local-teacher FL code.
 - Per-run JSON metrics and retained score archives for 32 canonical three-seed configurations, covering 96 runs.
 - Clearly labelled one-seed exploratory probes.
 - Canonical final-round and development-selected aggregate tables.
@@ -33,17 +33,7 @@ Versions 0.1.0 and 0.1.1 remain available as historical artifacts. Version 0.1.2
 - Replaced privacy-preserving figure labels with accurate audio-locality wording.
 - Added a working `features` target and explicit cache-concurrency and clean-restart instructions.
 
-## Validation
-
-- 82 CPU tests passed in a Python 3.12 environment, with one existing PyTorch warning.
-- Canonical aggregation verified 32 configurations and 96 runs, with three seeds for every configuration.
-- All 27 Markdown Bash blocks passed syntax checks.
-- Python wheel `fedkd_add-0.1.2-py3-none-any.whl` built successfully.
-- `CITATION.cff` validates against the official CFF 1.2 schema.
-- All 214 retained NPZ archives contain only one-dimensional `scores` and `labels` arrays of equal length, with finite probabilities and binary labels.
-- All 108 score-file references resolve to existing files.
-
-See `docs/REPRODUCING.md`, `results/README.md`, `LICENSE-RESULTS.md`, and `NOTICE` for usage, evidence provenance, result-data terms, and attribution.
+See `docs/REPRODUCING.md`, `results/README.md`, `LICENSE-RESULTS.md`, `PROVENANCE.md`, and `NOTICE` for usage, evidence provenance, result-data terms, and attribution.
 
 ## Release provenance
 

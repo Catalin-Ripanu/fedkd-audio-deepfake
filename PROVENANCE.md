@@ -6,7 +6,6 @@
 - Canonical aggregate tables were regenerated from the retained JSON files and checked for the expected 32 configurations and 96 runs.
 - Retained score-file references resolve to existing tagged NPZ files.
 - Independent analysis verified the speaker-report values from the retained NPZ arrays. Small numerical differences from stored JSON metrics are documented in `results/README.md`.
-- Validation of this corrected source includes 80 CPU tests, 108 score-link checks, 214 NPZ schema checks, 27 Markdown Bash-block checks, and a wheel build.
 
 ## What is not established
 

@@ -18,16 +18,15 @@ export PY=python3
 
 ## 1. JSON-only table validation
 
-No audio, checkpoints, or GPU are needed for this step. NumPy is sufficient for aggregation, while the tests need the development dependencies.
+No audio, checkpoints, or GPU are needed for this step. NumPy is sufficient for aggregation.
 
 ```bash
 "$PY" -m pip install -e ".[dev]"
-make test PY="$PY"
 make -s tables PY="$PY" > results/analysis/tables_final_round.txt
 make -s tables-dev PY="$PY" > results/analysis/tables_dev_round.txt
 ```
 
-Expected test result: 82 passed. The Makefile's explicit allowlist contains 21 canonical experiment directories, covering 32 configurations and 96 three-seed runs. It excludes one-seed probes and the removed obsolete DP run.
+The Makefile's explicit allowlist contains 21 canonical experiment directories, covering 32 configurations and 96 three-seed runs. It excludes one-seed probes and the removed obsolete DP run.
 
 `tables-dev` selects the minimum-development-EER round independently for each seed and federated JSON file. `tables` selects the final round. Centralized and KD JSON files already contain metrics from their development-selected checkpoints.
 

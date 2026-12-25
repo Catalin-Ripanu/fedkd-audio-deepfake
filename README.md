@@ -16,14 +16,6 @@ conda activate fedkd-add
 python -m pip install -e ".[dev]"
 ```
 
-Run the CPU tests:
-
-```bash
-make test PY=python3
-```
-
-Expected result: **82 tests passed**. The suite uses synthetic data and does not download datasets or pretrained weights.
-
 Regenerate all aggregate rows from the committed JSON files:
 
 ```bash
@@ -68,7 +60,7 @@ Expected counts are 25,380 ASVspoof training, 24,844 development, and 71,237 eva
 configs/          experiment configuration
 src/fedkd_add/    data, models, losses, metrics, training, and federation
 scripts/          data preparation, training, evaluation, and analysis
-tests/            synthetic CPU tests
+tests/            synthetic validation tests
 results/          per-run JSON metrics, retained score archives, and analysis outputs
 docs/             reproduction instructions
 ```
@@ -77,7 +69,7 @@ Labels are 0 for bona-fide and 1 for spoof. Scores are P(spoof). EER is computed
 
 ## Citation
 
-Cătălin-Alexandru Rîpanu is the software author. Iulian-Marius Tăiatu and Andrei-Cătălin Poață contributed research ideas, intuition, and figures. See `CITATION.cff` for software citation metadata and `NOTICE` for attribution details.
+Cătălin-Alexandru Rîpanu is the software author. Iulian-Marius Tăiatu and Andrei-Cătălin Poață contributed research ideas, intuition, and figures. Mircea Timpuriu contributed research ideas, intuition, and helped with writing. See `CITATION.cff` for software citation metadata and `NOTICE` for attribution details.
 
 This work builds on the master's dissertation of Iulian-Marius Tăiatu:
 
